@@ -1,0 +1,183 @@
+/* styles.css — external stylesheet as requested */
+
+/* CSS variables for quick theming */
+:root{
+  --page-bg: #f6f8fb;
+  --card-bg: #ffffff;
+  --muted: #6b7280;
+  --accent: #164eb7;
+  --border: #e6e9ef;
+  --max-width: 980px;
+  --radius: 12px;
+  --gap: 20px;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Global resets / base */
+* { box-sizing: border-box; }
+html,body { height: 100%; }
+body {
+  margin: 24px;
+  background: linear-gradient(180deg, var(--page-bg), #ffffff 60%);
+  font-family: var(--font-sans);
+  color: #111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Container */
+.resume-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 6px 20px rgba(17,24,39,0.06);
+}
+
+/* Header layout */
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gap);
+  align-items: start;
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+}
+
+.name {
+  margin: 0;
+  font-size: 1.9rem;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+
+.title {
+  margin: 6px 0 0 0;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Contact list (compact) */
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.contact-list li { margin-bottom: 6px; }
+
+/* Section common styles */
+.section {
+  margin: 18px 0;
+}
+
+.section h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.05rem;
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+  font-weight: 600;
+}
+
+/* Summary paragraph */
+.summary p {
+  margin: 0;
+  color: #111827;
+}
+
+/* Skill list */
+.skill-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-list li {
+  background: linear-gradient(180deg, rgba(15,98,254,0.04), transparent);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 500;
+  color: #0f1724;
+}
+
+/* Tables styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+table thead th {
+  text-align: left;
+  font-weight: 600;
+  padding: 10px 12px;
+  background: rgba(15,98,254,0.03);
+  border-bottom: 2px solid var(--border);
+}
+
+table tbody td {
+  vertical-align: top;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Company and dates columns */
+.company { width: 22%; font-weight: 600; color: #0f1724; }
+.dates { width: 16%; color: var(--muted); font-size: 0.95rem; }
+
+/* Details inside table (list of responsibilities) */
+.details ul {
+  margin: 8px 0 0 18px;
+  padding: 0;
+  color: #111827;
+}
+
+.details strong { display:block; margin-bottom: 6px; }
+
+/* Education table smaller */
+.edu-table thead th { background: transparent; }
+
+/* Projects */
+.project { margin-bottom: 12px; padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
+.project h3 { margin: 0 0 6px 0; font-size: 1rem; }
+.project-desc { margin: 0 0 8px 0; color: var(--muted); }
+
+/* Footer */
+.footer {
+  margin-top: 24px;
+  border-top: 1px dashed var(--border);
+  padding-top: 14px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Links */
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Responsive tweaks */
+@media (max-width: 720px) {
+  .header { flex-direction: column; align-items: start; gap: 12px; }
+  .contact-list { text-align: left; }
+  .company, .dates { display: table-cell; width: auto; }
+}
+
+/* Print-friendly adjustments */
+@media print {
+  body { margin: 0; background: white; }
+  .resume-container { box-shadow: none; border: 1px solid #ddd; }
+  a::after { content: " (" attr(href) ")"; font-size: 0.9em; color: #444; }
+}

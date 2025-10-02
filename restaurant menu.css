@@ -1,0 +1,117 @@
+:root{
+  --bg1: #0f1724; /* deep navy */
+  --accent-1: #7ee8fa; /* cyan */
+  --accent-2: #ffb86b; /* warm orange */
+  --card: rgba(255,255,255,0.04);
+  --glass: rgba(255,255,255,0.06);
+  --muted: rgba(255,255,255,0.7);
+  --glass-blur: 8px;
+  --radius: 14px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(126,232,250,0.08), transparent 5%),
+              linear-gradient(135deg, rgba(15,23,36,1), rgba(8,12,20,1));
+  color: #fff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:40px;
+}
+
+.wrap{
+  max-width:1100px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns: 1fr 380px;
+  gap:28px;
+}
+
+/* Header */
+header.menu-hero{
+  grid-column:1/3;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:28px;
+  border-radius:var(--radius);
+  background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+.brand{display:flex;align-items:center;gap:18px;}
+.brand .logo{
+  width:84px;height:84px;border-radius:16px;
+  background: linear-gradient(135deg,var(--accent-1),var(--accent-2));
+  display:flex;align-items:center;justify-content:center;font-weight:800;color:#06202a;font-size:28px;
+  box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+  transform:rotate(-8deg);
+}
+.brand h1{
+  margin:0;font-family:'Playfair Display', serif;font-size:28px;letter-spacing:0.6px;
+  background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 2px 18px rgba(126,232,250,0.07);
+}
+.brand p{margin:0;color:var(--muted);font-size:13px}
+
+.hero-meta{ text-align:right }
+.hero-meta .tag{
+  display:inline-block;padding:8px 12px;border-radius:999px;font-weight:600;font-size:13px;
+  background: linear-gradient(90deg, rgba(126,232,250,0.12), rgba(255,184,107,0.09));
+  color:var(--accent-1);backdrop-filter:blur(6px);
+}
+.hero-meta h3{margin:6px 0 0;font-size:18px}
+.hero-meta p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+
+/* Left column */
+.menu{
+  padding:22px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 8px 30px rgba(2,6,23,0.5);
+  overflow:hidden;
+}
+section.menu-section{margin-bottom:18px}
+section.menu-section h2{
+  margin:8px 0 12px;font-size:20px;font-weight:700;letter-spacing:0.6px;
+  background: linear-gradient(90deg,var(--accent-2),var(--accent-1));
+  -webkit-background-clip:text;color:transparent;font-family:'Playfair Display', serif;
+}
+
+/* list style */
+ul.item-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.menu-item{
+  display:flex;gap:12px;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+  align-items:flex-start;border:1px solid rgba(255,255,255,0.03);
+}
+.menu-item img{width:84px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0}
+.mi-body{flex:1}
+.mi-title{display:flex;justify-content:space-between;align-items:center}
+.mi-title h3{margin:0;font-size:15px}
+.price{font-weight:800}
+.mi-desc{margin-top:6px;font-size:13px;color:var(--muted)}
+
+/* Table for specials */
+table.specials{width:100%;border-collapse:collapse;margin-top:8px}
+table.specials th,table.specials td{padding:12px;border-bottom:1px dashed rgba(255,255,255,0.04);text-align:left}
+table.specials th{font-size:13px;color:var(--muted);font-weight:600}
+table.specials td.price{font-weight:800;text-align:right}
+
+/* Right column */
+aside.sidecard{
+  padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(6px);
+}
+.reservation{
+  padding:14px;border-radius:10px;background:linear-gradient(90deg, rgba(126,232,250,0.04), rgba(255,184,107,0.03));
+  margin-bottom:14px
+}
+.small-list{list-style:none;padding:0;margin:0;font-size:14px}
+.small-list li{padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.03);display:flex;justify-content:space-between}
+
+/* Footer */
+footer{grid-column:1/3;margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
